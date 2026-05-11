@@ -1,0 +1,211 @@
+/* react-impai 는 headless — 이 파일이 모든 시각 스타일을 책임진다.
+   data-aireact-* 어트리뷰트에 거는 게 권장 패턴이다. */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: #fafafa;
+  color: #18181b;
+}
+
+.app {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 24px 16px 80px;
+}
+
+.app h1 { margin: 0 0 8px; font-size: 22px; }
+.app .subtitle { color: #71717a; margin: 0 0 24px; font-size: 14px; }
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  border-bottom: 1px solid #e4e4e7;
+  margin-bottom: 20px;
+}
+.tabs button {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 10px 14px;
+  cursor: pointer;
+  color: #52525b;
+  border-bottom: 2px solid transparent;
+  font-size: 14px;
+}
+.tabs button[aria-selected="true"] {
+  color: #18181b;
+  border-bottom-color: #6366f1;
+  font-weight: 600;
+}
+
+.card {
+  background: white;
+  border: 1px solid #e4e4e7;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.card h2 { margin: 0 0 4px; font-size: 16px; }
+.card p.hint { margin: 0 0 16px; color: #71717a; font-size: 13px; }
+
+/* ── react-impai 헤드리스 contract 에 거는 스타일 ───────────────── */
+
+[data-aireact-chat] {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 420px;
+}
+
+[data-aireact-chat] [data-aireact-list],
+[data-aireact-chat] ul,
+[data-aireact-chat] ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 280px;
+  max-height: 480px;
+  overflow-y: auto;
+}
+
+[data-aireact-message] {
+  padding: 10px 14px;
+  border-radius: 10px;
+  max-width: 80%;
+  white-space: pre-wrap;
+  line-height: 1.5;
+  font-size: 14px;
+}
+[data-aireact-message][data-role="user"] {
+  align-self: flex-end;
+  background: #eef2ff;
+  color: #1e1b4b;
+}
+[data-aireact-message][data-role="assistant"] {
+  align-self: flex-start;
+  background: #f4f4f5;
+  color: #18181b;
+}
+[data-aireact-message][data-role="system"] {
+  align-self: center;
+  background: transparent;
+  color: #a1a1aa;
+  font-size: 12px;
+  font-style: italic;
+}
+[data-aireact-message][data-streaming="true"]::after {
+  content: "▌";
+  margin-left: 2px;
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+[data-aireact-composer] {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+  border-top: 1px solid #e4e4e7;
+  padding-top: 12px;
+}
+[data-aireact-composer] textarea,
+[data-aireact-composer] input[type="text"] {
+  flex: 1;
+  resize: vertical;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #d4d4d8;
+  border-radius: 8px;
+  font: inherit;
+}
+[data-aireact-composer] button {
+  appearance: none;
+  background: #6366f1;
+  color: white;
+  border: 0;
+  padding: 0 16px;
+  height: 44px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+[data-aireact-composer] button[disabled] {
+  background: #a5b4fc;
+  cursor: not-allowed;
+}
+
+[data-aireact-error] {
+  background: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+[data-aireact-popover] {
+  margin-top: 8px;
+  background: white;
+  border: 1px solid #e4e4e7;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+/* SummaryButton 외부 트리거 버튼 */
+button.primary {
+  appearance: none;
+  background: #6366f1;
+  color: white;
+  border: 0;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+textarea.plain {
+  width: 100%;
+  min-height: 120px;
+  padding: 10px 12px;
+  border: 1px solid #d4d4d8;
+  border-radius: 8px;
+  font: inherit;
+}
+
+/* 커스텀 챗(useAiChat 직접 사용) */
+.custom-chat {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.custom-chat .msgs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 240px;
+  max-height: 400px;
+  overflow-y: auto;
+}
+.custom-chat .msg {
+  padding: 8px 12px;
+  border-radius: 10px;
+  max-width: 80%;
+  white-space: pre-wrap;
+  font-size: 14px;
+}
+.custom-chat .msg[data-role="user"] { align-self: flex-end; background: #eef2ff; }
+.custom-chat .msg[data-role="assistant"] { align-self: flex-start; background: #f4f4f5; }
+
+.row {
+  display: flex;
+  gap: 8px;
+}
+.row input { flex: 1; padding: 8px 10px; border: 1px solid #d4d4d8; border-radius: 8px; }
